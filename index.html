@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سامانه EPL - شبیه‌ساز آموزشی گمرک</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 0;
+      direction: rtl;
+      background-color: #f2f2f2;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    .login-card, .dashboard {
+      max-width: 500px;
+      background: white;
+      margin: 3rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .dashboard {
+      display: none;
+    }
+    h2 {
+      margin-top: 0;
+      color: #003366;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #001f4d;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .service-box {
+      background: #e6f0ff;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #aac4e6;
+    }
+    .service-box:hover {
+      background: #d0e0ff;
+    }
+    /* Chatbot */
+    #chatbot {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      z-index: 9999;
+    }
+    #chatbot-header {
+      background: #003366;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.9rem;
+    }
+    #chatbot-body {
+      padding: 1rem;
+      font-size: 0.85rem;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    #chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 10000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>سامانه EPL - شبیه‌ساز آموزشی گمرک ایران</h1>
+  </header>
+
+  <!-- فرم ورود -->
+  <div class="login-card" id="loginBox">
+    <h2>ورود به سامانه تمرینی</h2>
+    <label>کد ملی</label>
+    <input type="text" id="nid" placeholder="مثلاً: 1234567890">
+    <label>رمز عبور</label>
+    <input type="password" id="password" placeholder="رمز عبور تمرینی">
+    <button onclick="login()">ورود</button>
+  </div>
+
+  <!-- داشبورد تمرینی -->
+  <div class="dashboard" id="dashboard">
+    <h2>داشبورد تمرینی</h2>
+    <div class="services">
+      <div class="service-box">📄 اظهارنامه</div>
+      <div class="service-box">🔍 پیگیری</div>
+      <div class="service-box">💳 پرداخت</div>
+      <div class="service-box">📑 ثبت مجوز</div>
+      <div class="service-box">🚛 ترخیص کالا</div>
+    </div>
+  </div>
+
+  <!-- چت‌بات کوچک گوشه صفحه -->
+  <button id="chat-toggle" onclick="toggleChatbot()">💬</button>
+  <div id="chatbot">
+    <div id="chatbot-header">راهنمای هوشمند</div>
+    <div id="chatbot-body">
+      👋 سلام! برای شروع، لطفاً روی یکی از بخش‌های داشبورد کلیک کن.<br>
+      اگر سوالی داشتی، دوباره روی آیکون چت کلیک کن.
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const nid = document.getElementById('nid').value;
+      const pass = document.getElementById('password').value;
+      if (nid && pass) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      } else {
+        alert('لطفاً کد ملی و رمز عبور را وارد کنید.');
+      }
+    }
+
+    function toggleChatbot() {
+      const bot = document.getElementById('chatbot');
+      if (bot.style.display === 'none' || bot.style.display === '') {
+        bot.style.display = 'flex';
+      } else {
+        bot.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
